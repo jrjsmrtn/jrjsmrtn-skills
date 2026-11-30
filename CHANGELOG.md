@@ -7,6 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.47]
+
+**One pin moved: project-orchestration-skills `6402772` (v0.1.49 → v0.1.50).**
+
+- **0.1.50: `setup-architecture-as-code`'s `view-architecture` recipe no longer exposes an unauthenticated viewer to
+  the network.** Per the plugin's changelog, the old recipe published its port on every interface and mounted the
+  whole project root, including git-ignored files, and with the documented workspace path the viewer still served an
+  empty model. The recipe now listens on loopback only and mounts just the architecture directory, with `docs/`
+  read-only. Anyone who copied the recipe into a project should re-check it.
+- **0.1.50: `setup-architecture-as-code`, `validate-quality-config` and `setup-git-hooks` give `just` recipes instead
+  of Makefile targets.** `check-tool-pins.sh` still reads a `Makefile` as well as a `justfile`.
+- **0.1.50: `wrapup-sprint` no longer cites a private decision record by number**; it states the rule in words.
+- **0.1.50: documentation and test tooling otherwise.** Two how-to guides, ten slide decks under `docs/presentation/`,
+  a `justfile` and a section on running the tests in `CONTRIBUTING.md`; and new suites in the plugin's repository that
+  check its docs' links and names, render its diagrams, and keep a generated script-reference page current. No script
+  the skills ship changed.
+
+- ⚠ **Checked before pinning, per the convention**: `6402772` is at `refs/heads/main` on both `origin` and
+  `github` and is what `v0.1.50^{}` resolves to on both, verified by `git ls-remote`; `git tag -v` reports a good
+  signature.
+
 ## [0.1.46]
 
 **One pin moved: structured-data-skills `04e7cd6` (v0.1.7 → v0.1.8).**
