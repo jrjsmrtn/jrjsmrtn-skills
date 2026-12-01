@@ -7,6 +7,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.49]
+
+**One pin moved: project-orchestration-skills `67dce50` (v0.1.51 → v0.1.52).**
+
+- **0.1.52: `validate-quality-config.sh` no longer fails every project that has no `go.mod`.** It ended early under `set -e`,
+  so a non-Go project exited 1 with no summary and no verdict even with every file present. It also accepts either hook
+  manager now: `.pre-commit-config.yaml` or lefthook's configuration, where it required the first. Anyone who copied the
+  script into a project should copy it again.
+- **0.1.52: `check-dco.sh` exempts only GitHub's bot address form, `…[bot]@users.noreply.github.com`**, from the sign-off
+  address match. `[bot]` anywhere in an address used to switch the match off. A bot on another forge now needs a sign-off
+  that matches its author address. A copied script needs copying again.
+- **0.1.52: `check-derisk.sh` accepts a table separator with a trailing space and plans with Windows line endings**, which it
+  used to fail. A copied script needs copying again.
+- **0.1.52: `bootstrap-project` says what to write in Quick Commands when the check script was not copied into the project**
+  (nothing, not a path into the plugin directory), and `check-bootstrap.sh` now fails at t0 on a command in a CLAUDE.md
+  code fence that starts with a `<placeholder>/` path, or names `scripts/check-bootstrap.sh` when the project lacks it. A
+  project that passed before can now fail on that line.
+- **0.1.52: `setup-git-hooks`'s check that a gate fails without its tool asserts exit 1 and the gate's own `BLOCKED` line.** Its
+  old Validation line exited 127, because `lefthook` itself was off `PATH`.
+- **0.1.52: otherwise** test suites for the last two scripts that had none, and documentation. The other eight skills changed
+  only their version line.
+
+- ⚠ **Checked before pinning, per the convention**: `67dce50` is at `refs/heads/main` on both `origin` and `github` and is
+  what `v0.1.52^{}` resolves to on both, verified by `git ls-remote`, and again on the public URL the manifest names;
+  `git tag -v` reports a good signature.
+
 ## [0.1.48]
 
 **One pin moved: project-orchestration-skills `d9898e4` (v0.1.50 → v0.1.51).**
