@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.48]
+
+**One pin moved: project-orchestration-skills `d9898e4` (v0.1.50 → v0.1.51).**
+
+- **0.1.51: `bootstrap-project` ships `scripts/check-audience-trace.sh`**, the check its text said it did not have. It reads
+  `docs/reference/audience-registry.md` and fails when a Gherkin scenario has no `@audience:ID` or an unknown one, when a
+  page in a Diátaxis quadrant has no `audience:` frontmatter or names an unknown ID, when an audience lacks an artifact its
+  registry row names, or when an embedded image or video does not resolve. Exit 2 means no registry, so nothing was
+  checked. A project that already has a registry will see it fail where its pages are untagged.
+- **0.1.51: `setup-git-hooks` Step 0 asks which audience `docs/reference/quality-configuration.md` serves**, and writes
+  that ID as frontmatter, when the project has an audience registry. With no registry it writes none.
+- **0.1.51: documentation otherwise.** A documentation site and slide decks built from the plugin's `docs/`, a README
+  install note for other agents including opencode, and three more decks. The other eleven skills changed only their
+  version line.
+
+- ⚠ **Checked before pinning, per the convention**: `d9898e4` is at `refs/heads/main` on both `origin` and `github` and is
+  what `v0.1.51^{}` resolves to on both, verified by `git ls-remote`, and again on the public URL the manifest names;
+  `git tag -v` reports a good signature.
+
 ## [0.1.47]
 
 **One pin moved: project-orchestration-skills `6402772` (v0.1.49 → v0.1.50).**
