@@ -15,6 +15,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   plugin from it. The seven commands, taken from the README, all succeeded in an empty profile and left the six
   plugins listed as enabled (Claude Code 2.1.336). The `/plugin` form typed inside a session was not tried. No pin
   moved.
+- **README: `okf-skills` and `structured-data-skills` were missing from the `gh skill install` block.** Both are added,
+  with a note that a script needs `--all`: without it `gh` listed their skills, installed nothing and exited 0. Each of
+  the six lines, run with `--all` into an empty profile, installed exactly the skills in its repository's `skills/`
+  directory (`gh` 2.106.0). In a terminal, the `okf-skills` line without `--all` asked which skills to install.
 
 ## [0.1.49]
 

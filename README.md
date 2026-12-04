@@ -30,7 +30,12 @@ gh skill install jrjsmrtn/c4-skills
 gh skill install jrjsmrtn/diataxis-skills
 gh skill install jrjsmrtn/obsidian-skills
 gh skill install jrjsmrtn/project-orchestration-skills
+gh skill install jrjsmrtn/okf-skills
+gh skill install jrjsmrtn/structured-data-skills
 ```
+
+In a terminal, `gh` asks what to install. In a script, add `--all` to each line: without it `gh` only lists the skills,
+installs nothing and still exits 0.
 
 Pin a single skill or version: `gh skill install jrjsmrtn/<plugin> <skill-name>[@v<version>]`. Update later with `gh skill update --all`.
 
