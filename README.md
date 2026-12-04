@@ -3,14 +3,22 @@
 
 # jrjsmrtn-skills
 
-Personal Claude Code skills marketplace — a single install that brings in all my published skill plugins.
+Personal Claude Code skills marketplace — one place to install any of my published skill plugins.
 
 ## Installation
 
 ### Claude Code
 
-```
-/plugin install github:jrjsmrtn/jrjsmrtn-skills
+In your shell, add the marketplace, then install the plugins you want. Each is installed separately:
+
+```bash
+claude plugin marketplace add jrjsmrtn/jrjsmrtn-skills
+claude plugin install c4-skills@jrjsmrtn-skills
+claude plugin install diataxis-skills@jrjsmrtn-skills
+claude plugin install obsidian-skills@jrjsmrtn-skills
+claude plugin install project-orchestration-skills@jrjsmrtn-skills
+claude plugin install okf-skills@jrjsmrtn-skills
+claude plugin install structured-data-skills@jrjsmrtn-skills
 ```
 
 ### Other agents (Copilot CLI, Cursor, Codex, Gemini CLI, Antigravity, Goose, …)
@@ -22,7 +30,12 @@ gh skill install jrjsmrtn/c4-skills
 gh skill install jrjsmrtn/diataxis-skills
 gh skill install jrjsmrtn/obsidian-skills
 gh skill install jrjsmrtn/project-orchestration-skills
+gh skill install jrjsmrtn/okf-skills
+gh skill install jrjsmrtn/structured-data-skills
 ```
+
+In a terminal, `gh` asks what to install. In a script, add `--all` to each line: without it `gh` only lists the skills,
+installs nothing and still exits 0.
 
 Pin a single skill or version: `gh skill install jrjsmrtn/<plugin> <skill-name>[@v<version>]`. Update later with `gh skill update --all`.
 
