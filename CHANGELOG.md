@@ -7,14 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.50]
+
+**One pin moved: project-orchestration-skills `f44f1ca` (v0.1.52 → v0.1.53).**
+
+- **0.1.53: `plan-sprint` has a fourth De-risk verdict, `none`**, for a deliverable with no premise to test; the reason
+  goes in the Premise cell. `check-derisk.sh` accepts it. Anyone who copied the script into a project should copy it
+  again.
+- **0.1.53: the plugin's README and CONTRIBUTING install commands, which failed, are replaced.** The other twelve skills
+  changed only their version line.
+
 ### Fixed
 
 - **README: the Claude Code install command did not work.** It read `/plugin install github:jrjsmrtn/jrjsmrtn-skills`,
   which names the marketplace where a plugin is expected, and the introduction promised that one install brought in
   every plugin. Run as `claude plugin install …` it exits 1. The README now adds the marketplace and installs each
   plugin from it. The seven commands, taken from the README, all succeeded in an empty profile and left the six
-  plugins listed as enabled (Claude Code 2.1.336). The `/plugin` form typed inside a session was not tried. No pin
-  moved.
+  plugins listed as enabled (Claude Code 2.1.336). The `/plugin` form typed inside a session was not tried.
 - **README: `okf-skills` and `structured-data-skills` were missing from the `gh skill install` block.** Both are added,
   with a note that a script needs `--all`: without it `gh` listed their skills, installed nothing and exited 0. Each of
   the six lines, run with `--all` into an empty profile, installed exactly the skills in its repository's `skills/`
