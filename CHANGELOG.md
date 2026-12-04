@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **README: the Claude Code install command did not work.** It read `/plugin install github:jrjsmrtn/jrjsmrtn-skills`,
+  which names the marketplace where a plugin is expected, and the introduction promised that one install brought in
+  every plugin. Run as `claude plugin install …` it exits 1. The README now adds the marketplace and installs each
+  plugin from it. The seven commands, taken from the README, all succeeded in an empty profile and left the six
+  plugins listed as enabled (Claude Code 2.1.336). The `/plugin` form typed inside a session was not tried. No pin
+  moved.
+
 ## [0.1.49]
 
 **One pin moved: project-orchestration-skills `67dce50` (v0.1.51 → v0.1.52).**
