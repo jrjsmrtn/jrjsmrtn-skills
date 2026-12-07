@@ -1,7 +1,7 @@
 {
   "name": "jrjsmrtn-skills",
   "description": "Georges Martin's Claude Code skill plugins: AI-assisted project orchestration, C4 architecture modelling, Di\u00e1taxis documentation, Open Knowledge Format bundles, structured-data tooling, and Obsidian vault interaction.",
-  "version": "0.1.51",
+  "version": "0.1.52",
   "owner": {
     "name": "Georges Martin",
     "email": "jrjsmrtn@gmail.com"
@@ -53,7 +53,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/jrjsmrtn/okf-skills.git",
-        "sha": "d2223f18bf07b408c167f8a480a209986e1f756e"
+        "sha": "2d6c63d7b2a05a4518b2575d4ce47d1d9e2de3ed"
       },
       "homepage": "https://github.com/jrjsmrtn/okf-skills"
     },
@@ -63,7 +63,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/jrjsmrtn/structured-data-skills.git",
-        "sha": "04e7cd6c82f00e77dd427b68ba4573e10886425a"
+        "sha": "f424df0997925c242a764af38342c8d66cbc07ee"
       },
       "homepage": "https://github.com/jrjsmrtn/structured-data-skills"
     }
