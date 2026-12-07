@@ -7,6 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.51]
+
+**One pin moved: project-orchestration-skills `390234f` (v0.1.53 → v0.1.54).**
+
+- **0.1.54: `setup-git-hooks` covers Go.** A `govulncheck` audit (exit 3 is a finding; any other non-zero exit means it
+  could not run), the `go.mod` + `go.sum` lockfile rule, a Go lefthook configuration, a CI `audit` job, and a note
+  that `go mod init` writes the whole toolchain version as the floor. `scripts/check-hygiene.sh` now fails a `go.mod`
+  that requires something without a committed `go.sum`, and `-mod=mod` in a CI file or Containerfile. Anyone who
+  copied that script into a project should copy it again.
+- **0.1.54: the `.editorconfig` template no longer fights `gofmt`.** It set spaces for every file; `gofmt` indents with
+  tabs, so an editor following it wrote what the `gofmt` hook rejects. The template has a `[*.go]` tab section, and
+  `validate-quality-config.sh` fails a Go project whose `.editorconfig` says spaces for `*.go`. Copy that script again
+  too.
+- **0.1.54: shell snippets in `setup-git-hooks` no longer have `$0`-`$3` replaced by the skill's arguments.** Claude
+  Code replaces them in a skill body when the skill is invoked with arguments, so an agent was given
+  `command -v "project,"` where the skill says `command -v "$1"`. Seven lines now read `${1}` and so on; checked by
+  invoking the fixed skill with arguments and reading what it delivers. Other plugins have lines of the same shape
+  and are not fixed by this pin.
+- `setup-adrs` and `wrapup-sprint` gain Go in their examples (a line or two each); `validate-quality-config` carries
+  the new check above. The other nine skills changed only their version line.
+
 ## [0.1.50]
 
 **One pin moved: project-orchestration-skills `f44f1ca` (v0.1.52 → v0.1.53).**
