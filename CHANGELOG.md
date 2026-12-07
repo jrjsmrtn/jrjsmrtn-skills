@@ -7,6 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.53]
+
+**One pin moved: project-orchestration-skills `3d5d772` (v0.1.54 → v0.1.55).**
+
+- **0.1.55: `setup-git-hooks` keeps each ecosystem's facts in its own file.** Go, Elixir, Rust, Python and Node now have
+  `references/<ecosystem>.md` with the same headings (toolchain floor, formatting, dependency audit, lockfile, hook
+  configuration, CI audit job); `SKILL.md` keeps the principles and a table of the five. Rust, Python and Node gained
+  pre-commit-framework configurations, a CI audit job and `.editorconfig` guidance, and Node gained an audit entry;
+  each command was run in a scratch project. A script in the plugin repository fails a reference file that is not
+  listed, is missing a heading, or was last reviewed more than 182 days ago.
+- **0.1.55: corrections found while moving it.** `uv sync --frozen` does not fail on an out-of-date `uv.lock` (it exits 0
+  and installs from the stale lock); `uv sync --locked` and `uv lock --check` exit 1. A bare `pip-audit` audits the
+  environment it is installed in, not the project, so the hooks run `pip-audit .`. `mix hex.audit` also reports security
+  advisories, and `mix credo` and `mix dialyzer` need `credo` and `dialyxir` added first. The `ruff-pre-commit` pin was
+  v0.1.9 (now v0.17.6) and the `pre-commit-hooks` and `gitleaks` pins were two majors behind. `actions/checkout` is `v7`
+  in the examples.
+- **0.1.55: `validate-quality-config` no longer reports a correct Go, Rust or Node project as missing linting and
+  tests.** Its "CI has a superset of the hooks" check recognised only Python and Elixir tools. `setup-adrs` points to the
+  references for tools and keeps the decisions an ADR records.
+- No shipped script changed in this release, so nothing needs copying again.
+
 ## [0.1.52]
 
 **Two pins moved: okf-skills `2d6c63d` (v0.1.17 → v0.1.18) and structured-data-skills `f424df0` (v0.1.8 → v0.1.9).**
