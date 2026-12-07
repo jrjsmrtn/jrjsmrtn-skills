@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.52]
+
+**Two pins moved: okf-skills `2d6c63d` (v0.1.17 → v0.1.18) and structured-data-skills `f424df0` (v0.1.8 → v0.1.9).**
+
+Both fix the same defect. Claude Code replaces `$0`, `$1`, `$2` ... in a `SKILL.md` body with the arguments the skill
+was invoked with, counting from zero, so shell and `awk` in a skill could reach the agent with words from the user's
+request in place of the variables (measured 2026-12-07; invoked with no arguments the body arrives untouched).
+
+- **okf-skills 0.1.18: the `okf-quality` self-test read `$1`, `$2` and `$3` in three helpers.** They now read `${1}`,
+  `${2}` and `${3}`. An example amount in `okf-verify` is written `USD 26,249.32` so no `$` precedes a digit; it was
+  not observed to be damaged. The plugin's own `lefthook.yml` also gained shellcheck and shfmt hooks, which is
+  development tooling and changes no skill.
+- **structured-data-skills 0.1.9: the `awk` example in `process-structured-data` reached the agent as
+  `print csv`.** It now passes the column with `-v n=2` and prints `$n`, with the same output on BSD and GNU `awk`.
+  Measured on the published text, invoked with `split the csv fields for me please`; the fixed text arrives intact.
+- Every other skill in both plugins changed only its version line.
+
 ## [0.1.51]
 
 **One pin moved: project-orchestration-skills `390234f` (v0.1.53 → v0.1.54).**
