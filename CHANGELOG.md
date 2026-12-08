@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.54]
+
+**One pin moved: project-orchestration-skills `a3a063a` (v0.1.55 → v0.1.57).**
+
+- **0.1.57: a copied hook configuration could block every Markdown commit.** The `setup-git-hooks` configurations that run
+  `dprint check` (Elixir, Go, Python and the multi-language one) never said a `dprint.json` is needed; without one
+  `dprint check` exits 11. They say so now, with the two commands that create it.
+- **0.1.57: the hook configurations and CI audit jobs have run on a runner.** On GitHub-hosted Ubuntu, lefthook for all
+  five ecosystems and the pre-commit framework for four passed both stages on a clean project and rejected a format
+  fault, a failing test and a staged secret; the five CI audit jobs passed clean and failed on a planted vulnerable
+  dependency. Each reference names the checks no fault was planted for.
+- **0.1.57: `astral-sh/setup-uv` has no `v10` tag**, only `v10.x.y`, so the Python pin comment named a tag that does not
+  exist. The Rust audit job takes about 5 minutes because `cargo-audit` compiles from source.
+- **0.1.56: `uv sync --frozen` no longer reads as the safe form.** It installs a stale lock and exits 0; `--locked` fails.
+- Only a comment changed in a shipped script (`check-hygiene.sh`); its behaviour is the same.
+
 ## [0.1.53]
 
 **One pin moved: project-orchestration-skills `3d5d772` (v0.1.54 → v0.1.55).**
