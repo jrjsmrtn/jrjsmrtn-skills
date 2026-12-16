@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.55]
+
+**One pin moved: project-orchestration-skills `38212e4` (v0.1.57 → v0.1.58).**
+
+- **0.1.58: `check-hygiene.sh` can now fail a project that passed before.** `uv sync --frozen` installs `uv.lock` as it
+  stands and does not check it, so a stale lock went unnoticed. The script now fails `--frozen` unless a CI file or
+  Containerfile also checks the lock (`uv lock --check`, `--locked`, or `UV_LOCKED`). `--frozen` stays valid in an
+  early container layer, where uv cannot check the lock yet, as long as a check exists somewhere. Fix: add a
+  `uv lock --check` step to CI. A lock check kept only in a git hook or a shell script is not seen.
+- This is the only shipped script that changed since 0.1.57, and its behaviour changed, not only a comment. The Python
+  reference and the script reference describe the new rule.
+
 ## [0.1.54]
 
 **One pin moved: project-orchestration-skills `a3a063a` (v0.1.55 → v0.1.57).**
