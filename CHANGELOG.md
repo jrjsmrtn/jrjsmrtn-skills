@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.57]
+
+**One pin moved: project-orchestration-skills `c972a3d` (v0.1.59 → v0.1.60).**
+
+- **No script changed.** All of 0.1.60 is reference text; `git diff v0.1.59 v0.1.60 -- 'skills/*/scripts/*'` is empty.
+- **The Swift, containers and prek CI jobs in the `setup-git-hooks` references ran on a GitHub-hosted runner.** Each was
+  green on a clean project and red on a planted fault, at the step that fault should hit: a vulnerable
+  `swift-nio-http2` pin, an end-of-life base image, an untagged base image, an unformatted file and a failing test.
+  0.1.59 said these jobs had not run.
+- **The Swift job is now two jobs.** The `swift` image has no `curl`, so installing `grype` inside it failed; the build
+  runs in the container and the audit runs on the plain runner with a pinned, checksum-verified `grype`. It ran on Linux
+  only, not macOS. The containers job gains the hadolint step, and the Python reference gains a prek job, where
+  `pip-audit` as a hook passed.
+
 ## [0.1.56]
 
 **One pin moved: project-orchestration-skills `6fa7c33` (v0.1.58 → v0.1.59).**
