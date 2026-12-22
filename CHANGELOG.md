@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.56]
+
+**One pin moved: project-orchestration-skills `6fa7c33` (v0.1.58 → v0.1.59).**
+
+- **No script changed.** All of 0.1.59 is guidance and reference files; `git diff v0.1.58 v0.1.59 -- 'skills/*/scripts/*'`
+  is empty.
+- **`setup-git-hooks` prefers prek for a Python project**, and for any project that already has a
+  `.pre-commit-config.yaml`; lefthook stays preferred for other projects and `pre-commit` stays valid. prek reads the
+  same file, so no configuration changes. The Python reference records what was measured on prek 0.5.10 and 0.6.2 and
+  what was not (git older than 2.54, `prek.toml`, workspace mode, a CI job). Install it from PyPI at a pinned version.
+- **Two new references, Swift and containers**, in the same format as the five that exist. Their CI jobs have **not**
+  been run on a runner, and each file says so.
+- **`setup-container-security` has two corrections.** Its Step 7 example used `glob: "Dockerfile*"`, which matches
+  nothing for a file named `Containerfile`: the lint was skipped and the push went through. Its Step 8 policy, which
+  fails only on fixable High and Critical findings, reports an end-of-life base image as clean. A project that copied
+  either keeps the problem until it updates; the references have the replacement.
+
 ## [0.1.55]
 
 **One pin moved: project-orchestration-skills `38212e4` (v0.1.57 → v0.1.58).**
