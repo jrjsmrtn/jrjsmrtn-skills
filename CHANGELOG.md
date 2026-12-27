@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.58]
+
+**One pin moved: project-orchestration-skills `11678f9` (v0.1.60 → v0.1.61).**
+
+- **One script changed: `setup-container-security/scripts/check-containerfile.sh`.** It is the only file in
+  `git diff v0.1.60 v0.1.61 -- 'skills/*/scripts/*'`. **A project that copied it must copy it again.**
+- **The check no longer passes a hadolint hook that skips the container files.** It used to count hadolint as wired when
+  the word appeared in any hook or CI file, a comment included, so the old Step 7 example, `glob: "Dockerfile*"`, passed
+  although it skips a `Containerfile`. It now reads the hook's lefthook `glob:` or pre-commit `files:` against the
+  container files present, the way lefthook 2.3.3 matches (the whole path; `*` crosses `/`; `**/` needs a directory; a
+  comma means "or" only inside braces; `glob_matcher: doublestar` switches rules), and fails a hook that misses a file.
+  **A project that copied the old example now fails the check, which is intended.** Not checked: a hadolint named only in
+  CI, and a hook's `root:` and `exclude:`.
+
 ## [0.1.57]
 
 **One pin moved: project-orchestration-skills `c972a3d` (v0.1.59 → v0.1.60).**
